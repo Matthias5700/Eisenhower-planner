@@ -50,7 +50,12 @@ def filter_nach_stichwort(aufgaben):
 def filter_nach_deadline(aufgaben):
     gefilterte_aufgaben = []
 
-    eingabe = input("1 = überfällige Aufgaben, 2 = Aufgaben bis zu einem bestimmten Datum: ")
+    while True:
+        eingabe = input("1 = überfällige Aufgaben, 2 = Aufgaben bis zu einem bestimmten Datum: ")
+        if eingabe in ["1", "2"]:
+            break
+        else:
+            print("Ungültige Eingabe")
 
     if eingabe == "1":
         aktueller_zeitpunkt = datetime.now()
@@ -62,5 +67,21 @@ def filter_nach_deadline(aufgaben):
                 gefilterte_aufgaben.append(aufgabe)
 
     elif eingabe == "2":
-        datum = input("Bis zu welchem Datum soll gefiltert werden? (TT.MM.JJJJ): ")
-        
+        while True:
+            datum = input("Bis zu welchem Datum soll gefiltert werden? (TT.MM.JJJJ): ")
+            try:
+                gewaehltes_datum = lese_deadline(datum + " 23:59")
+                break
+            except ValueError:
+                print("Ungültiges Datum, bitte geben Sie ein gültiges Datum ein")
+
+        for aufgabe in aufgaben:
+            deadline = lese_deadline(aufgabe["deadline"])
+
+            if deadline <= gewaehltes_datum:
+                gefilterte_aufgaben.append(aufgabe)
+
+    if len(gefilterte_aufgaben) == 0:
+        print("Keine Aufgaben gefunden.")
+
+    return gefilterte_aufgaben
