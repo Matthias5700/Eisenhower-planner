@@ -1,4 +1,5 @@
 from frontend import erfasse_aufgabe
+from speicherung import lade_aufgaben, speichere_aufgaben
 
 
 def zeige_hauptmenu():
@@ -22,7 +23,7 @@ def zeige_verabschiedung():
 
 
 def main():
-    aufgaben = []
+    aufgaben = lade_aufgaben()
 
     while True:
         zeige_hauptmenu()
@@ -33,7 +34,13 @@ def main():
 
             if aufgabe is not None:
                 aufgaben.append(aufgabe)
-                print("Aufgabe vorläufig übernommen.")
+
+                try:
+                    speichere_aufgaben(aufgaben)
+                    print("Aufgabe erfolgreich gespeichert.")
+                except OSError:
+                    aufgaben.remove(aufgabe)
+                    print("Aufgabe konnte nicht gespeichert werden.")
 
         elif auswahl == "2":
             print("Aufgabenverwaltung noch nicht integriert.")
@@ -48,7 +55,7 @@ def main():
             break
 
         else:
-            print("Ungültige Eingabe. Bitte wähle eine Zahl von 0 bis 4.")
+            print("Ungültige Auswahl.")
 
     zeige_verabschiedung()
 
