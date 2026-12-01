@@ -79,7 +79,7 @@ def frage_deadline():
         except ValueError:
             print("Ungültige Deadline. Bitte Datum und Uhrzeit korrekt eingeben.")
 
-if __name__ == "__main__":
+def erfasse_aufgabe():
     titel = frage_titel()
     beschreibung = frage_kurzbeschreibung()
     wichtigkeit = frage_wichtigkeit()
@@ -113,13 +113,13 @@ if __name__ == "__main__":
             print("Ungültige Eingabe. Bitte b, k oder v eingeben.")
 
         if auswahl == "b":
+            aufgabe.update(ergebnis)
             print("Aufgabe bestätigt.")
-            break
+            return aufgabe
 
         elif auswahl == "v":
             print("Aufgabe verworfen.")
-            break
-
+            return None
         elif auswahl == "k":
             print("Aufgabe korrigieren.")
             print("Was möchtest du korrigieren?")
