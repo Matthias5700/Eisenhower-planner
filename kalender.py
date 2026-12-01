@@ -88,6 +88,7 @@ def exportiere_ics(aufgaben):
         datei.write("END:VCALENDAR\r\n")
 
     print(f"{len(aufgaben)} Aufgaben nach {dateiname} exportiert.")
+    
 
 def frage_quadranten():
     """Fragt, welche Quadranten exportiert werden sollen. Enter = alle."""
