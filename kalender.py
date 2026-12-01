@@ -88,3 +88,36 @@ def exportiere_ics(aufgaben):
         datei.write("END:VCALENDAR\r\n")
 
     print(f"{len(aufgaben)} Aufgaben nach {dateiname} exportiert.")
+
+def frage_quadranten():
+    """Fragt, welche Quadranten exportiert werden sollen. Enter = alle."""
+    while True:
+        eingabe = input("Welche Quadranten exportieren? (z.B. 1,3 / Enter = alle): ").strip()
+        if eingabe == "":
+            return [1, 2, 3, 4]
+
+        teile = eingabe.split(",")
+        quadranten = []
+        gueltig = True
+        for teil in teile:
+            teil = teil.strip()
+            if teil in ["1", "2", "3", "4"]:
+                quadranten.append(int(teil))
+            else:
+                gueltig = False
+
+        if gueltig:
+            return quadranten
+        print("Ungültige Eingabe. Bitte Zahlen von 1 bis 4 mit Komma trennen, z.B. 1,3.")
+
+
+def exportiere_auswahl(aufgaben):
+    """Exportiert nur offene Aufgaben aus den gewählten Quadranten."""
+    quadranten = frage_quadranten()
+
+    auswahl = []
+    for aufgabe in aufgaben:
+        if aufgabe["status"] == "offen" and aufgabe["quadrant"] in quadranten:
+            auswahl.append(aufgabe)
+
+    exportiere_ics(auswahl)
