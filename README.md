@@ -86,3 +86,50 @@ python test_score.py
 ```
 
 Die Tests prüfen alle vier Quadranten, die Grenzwerte (Wichtigkeit 3, Deadline genau 48 Stunden), alle Fehlerfälle und die Score-Berechnung. Wenn alles stimmt, erscheint `Alle Tests bestanden.`
+
+
+---
+
+## Frontend (`frontend.py`)
+
+Das Frontend führt durch die Erfassung einer neuen Aufgabe
+und ermöglicht die Prüfung und Korrektur vor dem Speichern.
+
+### Funktionsweise
+
+1. Erklärung des Eisenhower-Prinzips
+2. Schrittweise Erfassung der Aufgabenangaben
+3. Prüfung der Eingaben und Anzeige von Hilfetexten
+4. Automatische Berechnung von Quadrant und Score
+5. Anzeige einer vollständigen Aufgabenvorschau
+6. Bestätigen, Korrigieren oder Verwerfen der Aufgabe
+7. Rückmeldung nach dem Speichern
+
+### Funktionen
+
+| Funktion | Aufgabe |
+|---|---|
+| `zeige_eisenhower_hilfe()` | Erklärt das Eisenhower-Prinzip |
+| `frage_titel()` | Erfasst und prüft den Titel |
+| `frage_kurzbeschreibung()` | Erfasst die optionale Beschreibung |
+| `frage_wichtigkeit()` | Prüft die Wichtigkeit von 1 bis 5 |
+| `frage_dringlichkeit()` | Prüft die Dringlichkeit |
+| `frage_deadline()` | Prüft Datum und Uhrzeit |
+| `zeige_vorschau()` | Zeigt alle Angaben und Berechnungen |
+| `korrigiere_aufgabe()` | Ermöglicht gezielte Korrekturen |
+| `erfasse_aufgabe()` | Steuert die gesamte Aufgabenerfassung |
+
+Die Speicherung und die entsprechende Rückmeldung werden
+über `main.py` und `speicherung.py` abgewickelt.
+
+### Tests und Codequalität
+
+Die manuellen Funktionstests der User Stories US-FE1,
+US-FE2 und US-FE3 sind in der
+[Testdokumentation Frontend](TEST_FRONTEND.md) dokumentiert.
+
+Die Codeformatierung wurde mit `pycodestyle` gemäss PEP 8
+geprüft. Zusätzlich wurde eine Syntaxprüfung durchgeführt.
+
+Die abschliessenden Integrationstests erfolgen gemeinsam
+mit den übrigen Projektmitgliedern.
