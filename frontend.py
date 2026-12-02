@@ -1,5 +1,8 @@
 
+
 from score.score import lese_deadline, berechne
+
+
 def zeige_eisenhower_hilfe():
     """Erklärt das Eisenhower Prinzip."""
     print("\n=== Neue Aufgabe erfassen ===")
@@ -10,6 +13,8 @@ def zeige_eisenhower_hilfe():
     print("Q3: Delegieren")
     print("Q4: Eliminieren")
     print("\nQuadrant und Score werden automatisch berechnet.\n")
+
+
 def frage_titel():
     """Fragt den Titel einer neuen Aufgabe ab."""
 
@@ -26,8 +31,6 @@ def frage_kurzbeschreibung():
     """Fragt eine optionale Kurzbeschreibung ab."""
     beschreibung = input("Kurzbeschreibung (optional): ").strip()
     return beschreibung
-
-
 
 
 def frage_wichtigkeit():
@@ -57,7 +60,6 @@ def frage_wichtigkeit():
                 print("Ungültige Eingabe. Bitte gib eine ganze Zahl ein.")
 
 
-
 def frage_dringlichkeit():
     """Fragt die Dringlichkeit einer Aufgabe ab."""
 
@@ -67,12 +69,12 @@ def frage_dringlichkeit():
         ).strip().lower()
 
         if dringlichkeit == "?":
-            print("Dringend bedeutet, dass eine Aufgabe zeitnah erledigt werden muss.")
+            print("Dringend bedeutet, dass eine Aufgabe "
+                  "zeitnah erledigt werden muss.")
             print("Beispiel: Eine Aufgabe, die heute erledigt sein muss.")
 
         elif dringlichkeit in ["j", "n"]:
             return dringlichkeit
-
 
         else:
             print("Ungültige Eingabe. Bitte j, n oder ? eingeben.")
@@ -89,7 +91,9 @@ def frage_deadline():
             return eingabe
 
         except ValueError:
-            print("Ungültige Deadline. Bitte Datum und Uhrzeit korrekt eingeben.")
+            print("Ungültige Deadline. Bitte Datum "
+                  "und Uhrzeit korrekt eingeben.")
+
 
 def zeige_vorschau(aufgabe, ergebnis):
     """Zeigt die erfasste Aufgabe vor dem Speichern an."""
@@ -105,6 +109,7 @@ def zeige_vorschau(aufgabe, ergebnis):
 
 
 def erfasse_aufgabe():
+    """Erfasst, prüft und bestätigt eine neue Aufgabe."""
     zeige_eisenhower_hilfe()
 
     titel = frage_titel()
@@ -142,7 +147,6 @@ def erfasse_aufgabe():
             return None
         elif auswahl == "k":
             korrigiere_aufgabe(aufgabe)
-
 
 
 def korrigiere_aufgabe(aufgabe):
