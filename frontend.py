@@ -42,6 +42,7 @@ def frage_wichtigkeit():
             print("3 = Mittelmässig wichtig")
             print("4 = Wichtig")
             print("5 = Sehr wichtig")
+            print("Beispiel: Eine wichtige Prüfung vorbereiten = 5")
 
         else:
             try:
@@ -67,6 +68,7 @@ def frage_dringlichkeit():
 
         if dringlichkeit == "?":
             print("Dringend bedeutet, dass eine Aufgabe zeitnah erledigt werden muss.")
+            print("Beispiel: Eine Aufgabe, die heute erledigt sein muss.")
 
         elif dringlichkeit in ["j", "n"]:
             return dringlichkeit
