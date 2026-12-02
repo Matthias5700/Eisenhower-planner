@@ -73,6 +73,7 @@ def frage_dringlichkeit():
         elif dringlichkeit in ["j", "n"]:
             return dringlichkeit
 
+
         else:
             print("Ungültige Eingabe. Bitte j, n oder ? eingeben.")
 
@@ -101,11 +102,11 @@ def zeige_vorschau(aufgabe, ergebnis):
     print("Quadrant:", ergebnis["quadrant"])
     print("Score:", ergebnis["score"])
     print("Begründung:", ergebnis["begruendung"])
-    
-    
+
+
 def erfasse_aufgabe():
     zeige_eisenhower_hilfe()
-    
+
     titel = frage_titel()
     beschreibung = frage_kurzbeschreibung()
     wichtigkeit = frage_wichtigkeit()
@@ -141,7 +142,7 @@ def erfasse_aufgabe():
             return None
         elif auswahl == "k":
             korrigiere_aufgabe(aufgabe)
-        
+
 
 
 def korrigiere_aufgabe(aufgabe):
