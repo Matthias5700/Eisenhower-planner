@@ -68,18 +68,28 @@ assert loest_fehler_aus({"wichtigkeit": 4, "dringlichkeit": "n", "deadline": "20
 assert loest_fehler_aus({"wichtigkeit": 4, "dringlichkeit": "n", "deadline": "2026-11-20 17:00"})
 assert loest_fehler_aus({"wichtigkeit": 4, "dringlichkeit": "n", "deadline": "31.02.2026 12:00"})
 assert loest_fehler_aus({"wichtigkeit": 4, "dringlichkeit": "n", "deadline": "20.11.2026 25:00"})
+assert loest_fehler_aus({"wichtigkeit": 4, "dringlichkeit": "n", "deadline": "20.11.26 17:00"})
+assert loest_fehler_aus({"wichtigkeit": 4, "dringlichkeit": "n", "deadline": "20.11.0026 17:00"})
+# Riesige Zahlen dürfen nicht abstürzen
+assert loest_fehler_aus({"wichtigkeit": 4, "dringlichkeit": "n", "deadline": "01.01." + "9" * 30 + " 12:00"})
+assert loest_fehler_aus({"wichtigkeit": 4, "dringlichkeit": "n", "deadline": "9" * 30 + ".01.2026 12:00"})
 
 
 # US-SC3: Nachvollziehbarer Score
 
-assert berechne_score(5, True, 1) == 100     # höchster Score
-assert berechne_score(1, False, 500) == 10   # tiefster Score
-assert berechne_score(4, True, 24) == 90
-assert berechne_score(3, False, 96) == 45    # Deadline in 4 Tagen
+assert berechne_score(5, True, 0) == 95          # Deadline genau jetzt
+assert berechne_score(5, True, -1000000) == 100  # höchster Score: lange überfällig
+assert berechne_score(1, False, 1000000) == 10   # tiefster Score: Deadline sehr weit weg
+assert berechne_score(4, True, 24) == 82
+assert berechne_score(3, False, 96) == 46        # Deadline in 4 Tagen
 
 # Wichtigere Aufgabe und frühere Deadline geben einen höheren Score
 assert berechne_score(5, False, 500) > berechne_score(3, False, 500)
 assert berechne_score(4, True, 24) > berechne_score(4, True, 240)
+assert berechne_score(4, True, 5) > berechne_score(4, True, 40)
+assert berechne_score(4, False, 3 * 24) > berechne_score(4, False, 6 * 24)
+assert berechne_score(4, False, 10 * 24) > berechne_score(4, False, 30 * 24)
+assert berechne_score(4, True, -7 * 24) > berechne_score(4, True, -1)  # länger überfällig
 
 assert erstelle_begruendung(4, True, 20.5) == "Wichtig (4/5), dringend (Deadline in 20 Stunden)"
 assert erstelle_begruendung(2, False, 300) == "Nicht wichtig (2/5), nicht dringend (Deadline in 300 Stunden)"

@@ -11,6 +11,8 @@ QUADRANTEN = {
     4: "Eliminieren",
 }
 
+WOCHE = 7 * 24  # Stunden, wird für die Zeitpunkte im Score verwendet
+
 
 def pruefe_wichtigkeit(wichtigkeit):
     # Nur ganze Zahlen von 1 bis 5 sind erlaubt (also nicht "abc", 0 oder 7)
@@ -32,8 +34,11 @@ def lese_deadline(text):
         datum, zeit = text.split(" ")           # "20.11.2026" und "17:00"
         tag, monat, jahr = datum.split(".")     # "20", "11", "2026"
         stunde, minute = zeit.split(":")        # "17", "00"
+        # Das Jahr muss vierstellig sein, sonst würde "26" als Jahr 26 gelten
+        if len(jahr) != 4 or int(jahr) < 1000:
+            raise ValueError(fehlermeldung)
         return datetime(int(jahr), int(monat), int(tag), int(stunde), int(minute))
-    except ValueError:
+    except (ValueError, OverflowError):         # OverflowError bei riesigen Zahlen
         raise ValueError(fehlermeldung)
 
 
@@ -58,15 +63,20 @@ def bestimme_quadrant(wichtig, dringend):
     return 4
 
 
+def berechne_zeitpunkte(stunden):
+    # 0 bis 30 Punkte ohne Stufen: je früher die Deadline, desto mehr Punkte
+    if stunden >= 0:
+        return 25 * WOCHE / (WOCHE + stunden)       # jetzt 25, in einer Woche 12.5
+    ueberfaellig = -stunden
+    return 25 + 5 * ueberfaellig / (WOCHE + ueberfaellig)  # steigt von 25 gegen 30
+
+
 def berechne_score(wichtigkeit, dringend, stunden):
     score = wichtigkeit * 10  # 10 bis 50 Punkte
     if dringend:
         score = score + 20
-    if stunden <= 48:
-        score = score + 30
-    elif stunden <= 7 * 24:
-        score = score + 15
-    return score  # höchstens 50 + 20 + 30 = 100
+    score = score + berechne_zeitpunkte(stunden)
+    return round(score)  # ganze Zahl, höchstens 50 + 20 + 30 = 100
 
 
 def erstelle_begruendung(wichtigkeit, dringend, stunden):
