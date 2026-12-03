@@ -93,7 +93,7 @@ def exportiere_ics(aufgaben):
 def frage_quadranten():
     """Fragt, welche Quadranten exportiert werden sollen. Enter = alle."""
     while True:
-        eingabe = input("Welche Quadranten exportieren? (z.B. 1,3 / Enter = alle): ").strip()
+        eingabe = input("Welche Quadranten exportieren? (z.B. 1 oder 3 / Enter = alle): ").strip()
         if eingabe == "":
             return [1, 2, 3, 4]
 
