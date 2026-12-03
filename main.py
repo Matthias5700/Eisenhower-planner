@@ -1,5 +1,9 @@
 from frontend import erfasse_aufgabe
 from speicherung import lade_aufgaben, speichere_aufgaben
+from filter import filter_nach_quadrant
+from filter import filter_nach_deadline
+from filter import filter_nach_stichwort
+from score.score import berechne
 
 
 def zeige_hauptmenu():
@@ -11,6 +15,14 @@ def zeige_hauptmenu():
     print("4. Kalenderexport")
     print("0. Programm beenden")
 
+def zeige_filtermenu():
+    """Zeigt das Filtermenü an."""
+    print("\n=== Aufgaben anzeigen und filtern ===")
+    print("1. Alle Aufgaben anzeigen")
+    print("2. Nach Quadrant filtern")
+    print("3. Nach Deadline filtern")
+    print("4. Nach Stichwort filtern")
+    print("0. Zurück zum Hauptmenü")
 
 def frage_menuauswahl():
     """Fragt die gewünschte Menüauswahl ab."""
@@ -46,7 +58,8 @@ def main():
             print("Aufgabenverwaltung noch nicht integriert.")
 
         elif auswahl == "3":
-            print("Filterfunktion noch nicht integriert.")
+            zeige_filtermenu()
+            filterauswahl = frage_menuauswahl()
 
         elif auswahl == "4":
             print("Kalenderexport noch nicht integriert.")
