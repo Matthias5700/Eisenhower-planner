@@ -9,3 +9,4 @@ aufgaben.json
 aufgaben_defekt.json
 *.ics
 index.lock
+tests/
