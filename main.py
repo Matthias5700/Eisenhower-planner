@@ -15,6 +15,17 @@ def zeige_hauptmenu():
     print("4. Kalenderexport")
     print("0. Programm beenden")
 
+def zeige_aufgaben(aufgaben):
+    """Zeigt die Aufgaben übersichtlich an."""
+    for aufgabe in aufgaben:
+        print("\n--------------------")
+        print("Titel:", aufgabe["titel"])
+        print("Kurzbeschreibung:", aufgabe["kurzbeschreibung"])
+        print("Deadline:", aufgabe["deadline"])
+        print("Status:", aufgabe["status"])
+        print("Quadrant:", aufgabe["quadrant"])
+        print("Score:", aufgabe["score"])
+
 def zeige_filtermenu():
     """Zeigt das Filtermenü an."""
     print("\n=== Aufgaben anzeigen und filtern ===")
@@ -33,6 +44,40 @@ def zeige_verabschiedung():
     """Zeigt die Verabschiedung an."""
     print("Auf Wiedersehen!")
 
+def filtermenu(aufgaben):
+    """Steuert die Auswahl und Ausführung der Filterfunktionen."""
+
+    aufgaben_mit_score = []
+
+    for aufgabe in aufgaben:
+        kopie = aufgabe.copy()
+        kopie.update(berechne(kopie))
+        aufgaben_mit_score.append(kopie)
+
+    zeige_filtermenu()
+    filterauswahl = frage_menuauswahl()
+
+    if filterauswahl == "1":
+        zeige_aufgaben(aufgaben_mit_score)
+
+    elif filterauswahl == "2":
+        ergebnis = filter_nach_quadrant(aufgaben_mit_score)
+        if ergebnis is not None:
+            zeige_aufgaben(ergebnis)
+
+    elif filterauswahl == "3":
+        ergebnis = filter_nach_deadline(aufgaben_mit_score)
+        zeige_aufgaben(ergebnis)
+
+    elif filterauswahl == "4":
+        ergebnis = filter_nach_stichwort(aufgaben_mit_score)
+        zeige_aufgaben(ergebnis)
+
+    elif filterauswahl == "0":
+        return
+
+    else:
+        print("Ungültige Auswahl.")
 
 def main():
     aufgaben = lade_aufgaben()
@@ -58,8 +103,7 @@ def main():
             print("Aufgabenverwaltung noch nicht integriert.")
 
         elif auswahl == "3":
-            zeige_filtermenu()
-            filterauswahl = frage_menuauswahl()
+            filtermenu(aufgaben)
 
         elif auswahl == "4":
             print("Kalenderexport noch nicht integriert.")
