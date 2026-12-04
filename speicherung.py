@@ -1,6 +1,7 @@
 # Datenspeicherung (US-KA1)
 # Speichert die Aufgaben in aufgaben.json und lädt sie beim Start wieder.
 
+import filecmp
 import json
 import os
 import shutil
@@ -65,6 +66,8 @@ def pruefe_eintrag(eintrag):
         raise ValueError("Die uid ist leer.")
     if type(eintrag["titel"]) != str or type(eintrag["kurzbeschreibung"]) != str:
         raise ValueError("Titel und Kurzbeschreibung müssen Text sein.")
+    if eintrag["titel"].strip() == "":
+        raise ValueError("Der Titel ist leer.")
     if eintrag["status"] not in ["offen", "erledigt"]:
         raise ValueError("Der Status muss offen oder erledigt sein.")
 
@@ -73,37 +76,58 @@ def pruefe_eintrag(eintrag):
     return aufgabe
 
 
+def sicherungsziel():
+    """Wählt aufgaben_defekt.json, aufgaben_defekt_2.json usw., ohne Älteres zu überschreiben."""
+    ziel = SICHERUNG
+    nummer = 2
+    while ziel.exists():
+        if os.access(DATEI, os.R_OK) and filecmp.cmp(ziel, DATEI, shallow=False):
+            break       # genau diese Fassung ist schon gesichert
+        ziel = ORDNER / f"aufgaben_defekt_{nummer}.json"
+        nummer = nummer + 1
+    return ziel
+
+
 def lade_aufgaben():
     """Lädt die Aufgaben und berechnet Quadrant, Score und Begründung neu."""
     if not DATEI.exists():
         return []       # erster Start
 
     try:
-        with open(DATEI, "r", encoding="utf-8") as datei:
+        with open(DATEI, "r", encoding="utf-8-sig") as datei:   # auch mit BOM
             eintraege = json.load(datei)
         if type(eintraege) != list:
             raise ValueError("Die Datei enthält keine Aufgabenliste.")
     except (OSError, ValueError):
         print("Die gespeicherten Aufgaben konnten nicht gelesen werden.")
         try:
-            os.replace(DATEI, SICHERUNG)
+            os.replace(DATEI, sicherungsziel())
         except OSError:
             print("Die beschädigte Datei konnte nicht gesichert werden.")
         return []
 
     aufgaben = []
+    vergeben = set()        # bereits verwendete uids
     fehlerhaft = False
     for nummer, eintrag in enumerate(eintraege, start=1):
         try:
-            aufgaben.append(pruefe_eintrag(eintrag))
+            aufgabe = pruefe_eintrag(eintrag)
         except ValueError as fehler:
             print(f"Warnung: Eintrag {nummer} wird übersprungen. {fehler}")
             fehlerhaft = True
+            continue
+
+        if str(aufgabe["uid"]) in vergeben:
+            print(f"Warnung: Eintrag {nummer} hat eine doppelte uid und erhält eine neue.")
+            aufgabe["uid"] = neue_uid()
+            fehlerhaft = True
+        vergeben.add(str(aufgabe["uid"]))
+        aufgaben.append(aufgabe)
 
     if fehlerhaft:
         # Original aufbewahren, weil das nächste Speichern die Einträge entfernt
         try:
-            shutil.copy(DATEI, SICHERUNG)
+            shutil.copyfile(DATEI, sicherungsziel())
         except OSError:
             print("Die Datei konnte nicht gesichert werden.")
 

@@ -6,7 +6,7 @@ venv/
 Thumbs.db
 .ipynb_checkpoints/
 aufgaben.json
-aufgaben_defekt.json
+aufgaben_defekt*.json
 *.ics
 index.lock
 tests/

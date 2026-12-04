@@ -51,7 +51,11 @@ def filtermenu(aufgaben):
     aktualisiere_werte(aufgaben)
 
     zeige_filtermenu()
-    filterauswahl = frage_menuauswahl()
+    while True:
+        filterauswahl = frage_menuauswahl()
+        if filterauswahl in ["0", "1", "2", "3", "4"]:
+            break
+        print("Ungültige Auswahl. Bitte eine Zahl von 0 bis 4 eingeben.")
 
     if filterauswahl == "1":
         if len(aufgaben) == 0:
@@ -69,9 +73,6 @@ def filtermenu(aufgaben):
 
     elif filterauswahl == "0":
         return
-
-    else:
-        print("Ungültige Auswahl.")
 
 def erfassung(aufgaben):
     """Erfasst Aufgaben, bis der Benutzer die Erfassung beendet."""

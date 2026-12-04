@@ -158,6 +158,8 @@ Ohne Treffer erscheint «Keine Aufgaben gefunden.» und die Funktionen geben ein
 - Quadrant, Score und Begründung werden beim Laden neu berechnet.
 - Ist die Datei beschädigt, wird sie als `aufgaben_defekt.json` gesichert und die App startet mit leerer Liste.
 - Fehlerhafte Einträge werden mit einer Warnung übersprungen. Das Original wird ebenfalls als `aufgaben_defekt.json` aufbewahrt.
+- Kommt eine uid doppelt vor, erhält der spätere Eintrag eine neue. Auch hier bleibt das Original erhalten.
+- Ältere Sicherungen werden nicht überschrieben, sondern nummeriert (`aufgaben_defekt_2.json` usw.).
 
 ## Kalender (`kalender.py`)
 

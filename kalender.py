@@ -1,6 +1,7 @@
 # Kalender (US-KA2 bis US-KA4)
 # Export und Import von Aufgaben als .ics-Datei.
 
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -46,7 +47,10 @@ def mit_werten(aufgaben):
 def erstelle_termin(aufgabe, zeitstempel):
     """Erzeugt die Zeilen eines VEVENT."""
     start = lese_deadline(aufgabe["deadline"])
-    ende = start + timedelta(minutes=30)     # damit der Termin sichtbar ist
+    try:
+        ende = start + timedelta(minutes=30)     # damit der Termin sichtbar ist
+    except OverflowError:
+        ende = datetime.max                      # am 31.12.9999 kurz vor Mitternacht
 
     beschreibung = (f"Wichtigkeit: {aufgabe['wichtigkeit']}\n"
                     f"Dringlichkeit: {aufgabe['dringlichkeit']}")
@@ -72,7 +76,7 @@ def frage_dateiname(vorschlag):
         eingabe = vorschlag
     if not eingabe.lower().endswith(".ics"):
         eingabe = eingabe + ".ics"
-    return eingabe
+    return os.path.expanduser(eingabe)      # ~ steht für den Benutzerordner
 
 
 def exportiere_ics(aufgaben, auswahl="alle Quadranten", vorschlag=VORSCHLAG):
@@ -149,7 +153,8 @@ def demaskiere(text):
 def entfalte(text):
     """Fügt umgebrochene Zeilen wieder zusammen (Folgezeilen beginnen mit Leerzeichen)."""
     zeilen = []
-    for zeile in text.splitlines():
+    # Nur echte Zeilenenden trennen, nicht Sonderzeichen innerhalb eines Textes
+    for zeile in re.split(r"\r\n|\r|\n", text):
         if zeile[:1] in [" ", "\t"] and zeilen:
             zeilen[-1] = zeilen[-1] + zeile[1:]
         else:
@@ -210,6 +215,8 @@ def trenne_beschreibung(text):
         if treffer is None:
             break
         name = treffer.group(1).lower()
+        if name in werte:
+            break       # diese Zeile hat der Benutzer selbst geschrieben
         wert = treffer.group(2)
         if name == "wichtigkeit" and wert.isdigit():
             wert = int(wert)
@@ -290,10 +297,21 @@ def uebernimm_termin(aufgaben, neu, standard):
     return "neu"
 
 
+def finde_pfad(pfad):
+    """Löst ~ auf und versteht Pfade, die ins Terminal gezogen wurden."""
+    voll = os.path.expanduser(pfad)
+    if os.name != "nt" and not os.path.exists(voll):
+        # macOS und Linux setzen beim Hineinziehen \ vor Leerzeichen und Klammern
+        ohne = os.path.expanduser(re.sub(r"\\(.)", r"\1", pfad))
+        if os.path.exists(ohne):
+            return ohne
+    return voll
+
+
 def importiere_ics(aufgaben, pfad):
     """Importiert eine .ics-Datei in die Aufgabenliste, ohne Duplikate zu erzeugen."""
     try:
-        with open(Path(pfad).expanduser(), "r", encoding="utf-8-sig") as datei:
+        with open(Path(finde_pfad(pfad)), "r", encoding="utf-8-sig") as datei:
             zeilen = entfalte(datei.read())
     except FileNotFoundError:
         print(f"Datei nicht gefunden: {pfad}")
