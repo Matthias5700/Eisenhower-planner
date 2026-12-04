@@ -1,184 +1,121 @@
-from pathlib import Path
-
-BENOETIGTE_DATEIEN = [
-    "score/score.py",
-]
-
-
-def fehlende_dateien():
-    """Gibt eine Liste aller benötigten Dateien zurück, die fehlen."""
-    fehlend = []
-    for datei in BENOETIGTE_DATEIEN:
-        if not Path(datei).exists():
-            fehlend.append(datei)
-    return fehlend
+from frontend import erfasse_aufgabe
+from speicherung import lade_aufgaben, speichere_aufgaben
+from filter import filter_nach_quadrant
+from filter import filter_nach_deadline
+from filter import filter_nach_stichwort
+from score.score import berechne
 
 
-def main():
-    fehlend = fehlende_dateien()
-    if len(fehlend) > 0:
-        print("Das Programm kann nicht starten. Folgende Dateien fehlen:")
-        for datei in fehlend:
-            print("-", datei)
+def zeige_hauptmenu():
+    """Zeigt das Hauptmenü an."""
+    print("\n=== Eisenhower Planner ===")
+    print("1. Neue Aufgabe erfassen")
+    print("2. Aufgaben verwalten")
+    print("3. Aufgaben anzeigen und filtern")
+    print("4. Kalenderexport")
+    print("0. Programm beenden")
+
+def zeige_aufgaben(aufgaben):
+    """Zeigt die Aufgaben übersichtlich an."""
+    for aufgabe in aufgaben:
+        print("\n--------------------")
+        print("Titel:", aufgabe["titel"])
+        print("Kurzbeschreibung:", aufgabe["kurzbeschreibung"])
+        print("Deadline:", aufgabe["deadline"])
+        print("Status:", aufgabe["status"])
+        print("Quadrant:", aufgabe["quadrant"])
+        print("Score:", aufgabe["score"])
+
+def zeige_filtermenu():
+    """Zeigt das Filtermenü an."""
+    print("\n=== Aufgaben anzeigen und filtern ===")
+    print("1. Alle Aufgaben anzeigen")
+    print("2. Nach Quadrant filtern")
+    print("3. Nach Deadline filtern")
+    print("4. Nach Stichwort filtern")
+    print("0. Zurück zum Hauptmenü")
+
+def frage_menuauswahl():
+    """Fragt die gewünschte Menüauswahl ab."""
+    return input("Bitte wähle eine Option: ").strip()
+
+
+def zeige_verabschiedung():
+    """Zeigt die Verabschiedung an."""
+    print("Auf Wiedersehen!")
+
+def filtermenu(aufgaben):
+    """Steuert die Auswahl und Ausführung der Filterfunktionen."""
+
+    aufgaben_mit_score = []
+
+    for aufgabe in aufgaben:
+        kopie = aufgabe.copy()
+        kopie.update(berechne(kopie))
+        aufgaben_mit_score.append(kopie)
+
+    zeige_filtermenu()
+    filterauswahl = frage_menuauswahl()
+
+    if filterauswahl == "1":
+        zeige_aufgaben(aufgaben_mit_score)
+
+    elif filterauswahl == "2":
+        ergebnis = filter_nach_quadrant(aufgaben_mit_score)
+        if ergebnis is not None:
+            zeige_aufgaben(ergebnis)
+
+    elif filterauswahl == "3":
+        ergebnis = filter_nach_deadline(aufgaben_mit_score)
+        zeige_aufgaben(ergebnis)
+
+    elif filterauswahl == "4":
+        ergebnis = filter_nach_stichwort(aufgaben_mit_score)
+        zeige_aufgaben(ergebnis)
+
+    elif filterauswahl == "0":
         return
 
+    else:
+        print("Ungültige Auswahl.")
 
-
-from score.score import lese_deadline, berechne
-
-def frage_titel():
-    """Fragt den Titel einer neuen Aufgabe ab."""
-
-    while True:
-        titel = input("Titel der Aufgabe: ").strip()
-
-        if titel != "":
-            return titel
-
-        print("Bitte gib einen Titel ein.")
-
-
-def frage_kurzbeschreibung():
-    """Fragt eine optionale Kurzbeschreibung ab."""
-    beschreibung = input("Kurzbeschreibung (optional): ").strip()
-    return beschreibung
-
-
-
-def frage_wichtigkeit():
-    """Fragt die Wichtigkeit einer Aufgabe von 1 bis 5 ab."""
+def main():
+    aufgaben = lade_aufgaben()
 
     while True:
-        eingabe = input("Wichtigkeit (1 bis 5, ? für Hilfe): ").strip()
+        zeige_hauptmenu()
+        auswahl = frage_menuauswahl()
 
-        if eingabe == "?":
-            print("1 = Sehr wenig wichtig")
-            print("2 = Eher wenig wichtig")
-            print("3 = Mittelmässig wichtig")
-            print("4 = Wichtig")
-            print("5 = Sehr wichtig")
+        if auswahl == "1":
+            aufgabe = erfasse_aufgabe()
+
+            if aufgabe is not None:
+                aufgaben.append(aufgabe)
+
+                try:
+                    speichere_aufgaben(aufgaben)
+                    print("Aufgabe erfolgreich gespeichert.")
+                except OSError:
+                    aufgaben.remove(aufgabe)
+                    print("Aufgabe konnte nicht gespeichert werden.")
+
+        elif auswahl == "2":
+            print("Aufgabenverwaltung noch nicht integriert.")
+
+        elif auswahl == "3":
+            filtermenu(aufgaben)
+
+        elif auswahl == "4":
+            print("Kalenderexport noch nicht integriert.")
+
+        elif auswahl == "0":
+            break
 
         else:
-            try:
-                wichtigkeit = int(eingabe)
+            print("Ungültige Auswahl.")
 
-                if 1 <= wichtigkeit <= 5:
-                    return wichtigkeit
+    zeige_verabschiedung()
 
-                print("Bitte gib eine Zahl zwischen 1 und 5 ein.")
-
-            except ValueError:
-                print("Ungültige Eingabe. Bitte gib eine ganze Zahl ein.")
-
-
-
-def frage_dringlichkeit():
-    """Fragt die Dringlichkeit einer Aufgabe ab."""
-
-    while True:
-        dringlichkeit = input(
-            "Ist die Aufgabe dringend? (j/n, ? für Hilfe): "
-        ).strip().lower()
-
-        if dringlichkeit == "?":
-            print("Dringend bedeutet, dass eine Aufgabe zeitnah erledigt werden muss.")
-
-        elif dringlichkeit in ["j", "n"]:
-            return dringlichkeit
-
-        else:
-            print("Ungültige Eingabe. Bitte j, n oder ? eingeben.")
-
-
-def frage_deadline():
-    """Fragt die Deadline einer Aufgabe ab."""
-
-    while True:
-        eingabe = input("Deadline (TT.MM.JJJJ HH:MM): ").strip()
-
-        try:
-            lese_deadline(eingabe)
-            return eingabe
-
-        except ValueError:
-            print("Ungültige Deadline. Bitte Datum und Uhrzeit korrekt eingeben.")
 
 if __name__ == "__main__":
-    titel = frage_titel()
-    beschreibung = frage_kurzbeschreibung()
-    wichtigkeit = frage_wichtigkeit()
-    dringlichkeit = frage_dringlichkeit()
-    deadline = frage_deadline()
-    aufgabe = {
-        "titel": titel,
-        "kurzbeschreibung": beschreibung,
-        "wichtigkeit": wichtigkeit,
-        "dringlichkeit": dringlichkeit,
-        "deadline": deadline
-    }
-    while True:
-        ergebnis = berechne(aufgabe)
-        print("Erfasster Titel:", aufgabe["titel"])
-        print("Erfasste Kurzbeschreibung:", aufgabe["kurzbeschreibung"])
-        print("Erfasste Wichtigkeit:", aufgabe["wichtigkeit"])
-        print("Erfasste Dringlichkeit:", aufgabe["dringlichkeit"])
-        print("Erfasste Deadline:", aufgabe["deadline"])
-        print("Quadrant:", ergebnis["quadrant"])
-        print("Score:", ergebnis["score"])
-        print("Begründung:", ergebnis["begruendung"])
-        while True:
-            auswahl = input(
-                "Aufgabe bestätigen (b), korrigieren (k) oder verwerfen (v)? "
-            ).strip().lower()
-
-            if auswahl in ["b", "k", "v"]:
-                break
-
-            print("Ungültige Eingabe. Bitte b, k oder v eingeben.")
-
-        if auswahl == "b":
-            print("Aufgabe bestätigt.")
-            break
-
-        elif auswahl == "v":
-            print("Aufgabe verworfen.")
-            break
-
-        elif auswahl == "k":
-            print("Aufgabe korrigieren.")
-            print("Was möchtest du korrigieren?")
-            print("1 = Titel")
-            print("2 = Kurzbeschreibung")
-            print("3 = Wichtigkeit")
-            print("4 = Dringlichkeit")
-            print("5 = Deadline")
-
-        feld = input("Bitte wähle eine Zahl von 1 bis 5: ").strip()
-        
-        if feld == "1":
-            titel = frage_titel()
-            aufgabe["titel"] = titel
-            print("Titel wurde korrigiert.")
-        elif feld == "2":
-            beschreibung = frage_kurzbeschreibung()
-            aufgabe["kurzbeschreibung"] = beschreibung
-            print("Kurzbeschreibung wurde korrigiert.")
-        elif feld == "3":
-            wichtigkeit = frage_wichtigkeit()
-            aufgabe["wichtigkeit"] = wichtigkeit
-            print("Wichtigkeit wurde korrigiert.")
-        elif feld == "4":
-            dringlichkeit = frage_dringlichkeit()
-            aufgabe["dringlichkeit"] = dringlichkeit
-            print("Dringlichkeit wurde korrigiert.")
-        elif feld == "5":
-            deadline = frage_deadline()
-            aufgabe["deadline"] = deadline
-            print("Deadline wurde korrigiert.")
-        else:
-            print("Ungültige Auswahl. Bitte eine Zahl von 1 bis 5 eingeben.")
-        
-        ergebnis = berechne(aufgabe)
-        print("Neuer Quadrant:", ergebnis["quadrant"])
-        print("Neuer Score:", ergebnis["score"])
-        print("Neue Begründung:", ergebnis["begruendung"])
+    main()
