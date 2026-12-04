@@ -9,13 +9,13 @@ def filter_nach_quadrant(aufgaben):
 
     while True:
         
-        eingabe = input("Welcher Quadrant soll angezeigt werden? (1-4):" )
+        eingabe = input("Welcher Quadrant soll angezeigt werden? (1-4): ").strip()
 
         if eingabe in ["1", "2", "3", "4"]:
             gewählter_quadrant = int(eingabe)
             break
         else:
-            print ("Ungültige Eingabe")
+            print("Ungültige Eingabe. Bitte eine Zahl von 1 bis 4 eingeben.")
 
     for aufgabe in aufgaben:
         if aufgabe["quadrant"] == gewählter_quadrant:
@@ -23,10 +23,9 @@ def filter_nach_quadrant(aufgaben):
     gefilterte_aufgaben = sorted(gefilterte_aufgaben, key=lambda aufgabe: aufgabe["score"], reverse=True)
 
     if len(gefilterte_aufgaben) == 0:
-        print("Keine Aufgaben gefunden")
-        return
-    else:
-        return gefilterte_aufgaben
+        print("Keine Aufgaben gefunden.")
+
+    return gefilterte_aufgaben
 
 
 
@@ -41,21 +40,22 @@ def filter_nach_stichwort(aufgaben):
             gefilterte_aufgaben.append(aufgabe)
 
     if len(gefilterte_aufgaben) == 0:
-        print("Keine Aufgaben gefunden")
+        print("Keine Aufgaben gefunden.")
 
     return gefilterte_aufgaben
 
 
 
 def filter_nach_deadline(aufgaben):
+    """Filtert überfällige Aufgaben oder Aufgaben bis zu einem Datum."""
     gefilterte_aufgaben = []
 
     while True:
-        eingabe = input("1 = überfällige Aufgaben, 2 = Aufgaben bis zu einem bestimmten Datum: ")
+        eingabe = input("1 = überfällige Aufgaben, 2 = Aufgaben bis zu einem bestimmten Datum: ").strip()
         if eingabe in ["1", "2"]:
             break
         else:
-            print("Ungültige Eingabe")
+            print("Ungültige Eingabe. Bitte 1 oder 2 eingeben.")
 
     if eingabe == "1":
         aktueller_zeitpunkt = datetime.now()
@@ -68,7 +68,7 @@ def filter_nach_deadline(aufgaben):
 
     elif eingabe == "2":
         while True:
-            datum = input("Bis zu welchem Datum soll gefiltert werden? (TT.MM.JJJJ): ")
+            datum = input("Bis zu welchem Datum soll gefiltert werden? (TT.MM.JJJJ): ").strip()
             try:
                 gewaehltes_datum = lese_deadline(datum + " 23:59")
                 break

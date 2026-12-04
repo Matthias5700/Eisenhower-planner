@@ -9,8 +9,15 @@ Die Eisenhower-Matrix teilt Aufgaben nach zwei Fragen ein: *Ist die Aufgabe wich
 | **wichtig** | **Q1** Sofort erledigen | **Q2** Planen |
 | **nicht wichtig** | **Q3** Delegieren | **Q4** Eliminieren |
 
-Ziel ist eine Terminal-App, die den Benutzer Schritt für Schritt durch die Erfassung einer Aufgabe führt, sie automatisch einem Quadranten zuordnet und einen Score für die Priorisierung berechnet.
+Die Terminal-App führt den Benutzer Schritt für Schritt durch die Erfassung einer Aufgabe, ordnet sie automatisch einem Quadranten zu und berechnet einen Score für die Priorisierung.
 
+## Funktionen
+
+- **Aufgaben erfassen:** geführter Dialog mit Hilfetexten (`h`), Zusammenfassung zum Bestätigen, Korrigieren oder Abbrechen
+- **Aufgaben verwalten:** bearbeiten, löschen oder als erledigt markieren, wahlweise nach vorherigem Filtern
+- **Filtern:** nach Quadrant, nach Deadline (überfällig oder bis zu einem Datum) und nach Stichwort
+- **Speichern:** automatisch nach jeder Änderung in `aufgaben.json`
+- **Kalender:** Export und Import von `.ics`-Dateien ohne Duplikate
 
 ## Team und Teilbereiche
 
@@ -25,10 +32,13 @@ Ziel ist eine Terminal-App, die den Benutzer Schritt für Schritt durch die Erfa
 
 | Datei | Inhalt |
 |---|---|
-| `main.py` | Frontend: Erfassung und Korrektur einer Aufgabe |
+| `main.py` | Programmstart, Hauptmenü und Anzeige |
+| `frontend.py` | Dialoge zum Erfassen und Verwalten |
 | `score/score.py` | Scoreberechnung und Sortierung nach Score |
 | `score/test_score.py` | Unit Tests der Scoreberechnung |
 | `filter.py` | Filter nach Quadrant, Deadline und Stichwort |
+| `speicherung.py` | Speichern und Laden von `aufgaben.json` |
+| `kalender.py` | Export und Import von `.ics`-Dateien |
 | `Gemeinsames Datenmodell.docx` | Felder und Formate einer Aufgabe |
 
 ## Installation und Start
@@ -41,11 +51,25 @@ python3 main.py
 
 Unter Windows heisst der Befehl `python` statt `python3`.
 
+## Bedienung
+
+Beim Start werden die gespeicherten Aufgaben geladen, danach fragt die App, ob eine Kalenderdatei importiert werden soll. Anschliessend erscheint das Hauptmenü:
+
+| Auswahl | Funktion |
+|---|---|
+| 1 | Neue Aufgabe erfassen. Nach dem Speichern: weitere erfassen, verwalten oder beenden |
+| 2 | Aufgaben verwalten |
+| 3 | Aufgaben anzeigen und filtern |
+| 4 | Kalenderexport |
+| 0 | Programm beenden, vorher wird der Export angeboten |
+
+Bei einer Korrektur oder Bearbeitung übernimmt Enter den bisherigen Wert.
+
 ## Datenmodell
 
 | Feld im Code | Format / Werte |
 |---|---|
-| `uid` | Eindeutige Kennung, wird mit der Datenspeicherung vergeben (noch offen) |
+| `uid` | Eindeutige Kennung (Text), wird beim Speichern vergeben und nie verändert |
 | `titel` | Text, Pflicht |
 | `kurzbeschreibung` | Text, optional |
 | `wichtigkeit` | Ganzzahl 1–5 |
@@ -120,9 +144,26 @@ Bei ungültigen Eingaben (z. B. Wichtigkeit 7, Dringlichkeit «x», Deadline ohn
 
 | Funktion | Verhalten |
 |---|---|
-| `filter_nach_quadrant(aufgaben)` | Fragt einen Quadranten (1–4) ab, Ergebnis nach Score absteigend. Gibt `None` zurück, wenn nichts passt. |
+| `filter_nach_quadrant(aufgaben)` | Fragt einen Quadranten (1–4) ab, Ergebnis nach Score absteigend. |
 | `filter_nach_deadline(aufgaben)` | 1 = überfällige offene Aufgaben, 2 = alle Aufgaben bis und mit einem Datum |
 | `filter_nach_stichwort(aufgaben)` | Sucht in Titel und Kurzbeschreibung, Gross- und Kleinschreibung egal |
+
+Ohne Treffer erscheint «Keine Aufgaben gefunden.» und die Funktionen geben eine leere Liste zurück.
+
+---
+
+## Speicherung (`speicherung.py`)
+
+- `aufgaben.json` liegt im Programmverzeichnis. Gespeichert werden `uid`, `titel`, `kurzbeschreibung`, `wichtigkeit`, `dringlichkeit`, `deadline` und `status`.
+- Quadrant, Score und Begründung werden beim Laden neu berechnet.
+- Ist die Datei beschädigt, wird sie als `aufgaben_defekt.json` gesichert und die App startet mit leerer Liste.
+- Fehlerhafte Einträge werden mit einer Warnung übersprungen. Das Original wird ebenfalls als `aufgaben_defekt.json` aufbewahrt.
+
+## Kalender (`kalender.py`)
+
+**Export:** Wahlweise alle Aufgaben oder nur ein Quadrant. Vorgeschlagen wird `eisenhower_export.ics` bzw. `eisenhower_q1.ics`. Jeder Termin beginnt zur Deadline und dauert 30 Minuten. Der Titel erhält das Präfix `[Q1]` bis `[Q4]`.
+
+**Import:** Übernommen werden Titel, Beschreibung, Beginn und UID jedes Termins. Ganztägige Termine erhalten die Uhrzeit 23:59. Fehlen Wichtigkeit und Dringlichkeit, werden sie einmal pro Import erfragt. Ein Termin mit bekannter UID aktualisiert die bestehende Aufgabe. Bei gleichem Titel und gleicher Deadline fragt die App nach.
 
 ---
 

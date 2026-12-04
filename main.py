@@ -1,9 +1,11 @@
-from frontend import erfasse_aufgabe
-from speicherung import lade_aufgaben, speichere_aufgaben
+from frontend import erfasse_aufgabe, verwalte_aufgaben
+from frontend import speichere_und_melde, aktualisiere_werte, frage_ja_nein
+from kalender import exportiere_auswahl, frage_import
+from speicherung import lade_aufgaben
 from filter import filter_nach_quadrant
 from filter import filter_nach_deadline
 from filter import filter_nach_stichwort
-from score.score import berechne
+from score.score import sortiere_nach_score
 
 
 def zeige_hauptmenu():
@@ -46,32 +48,24 @@ def zeige_verabschiedung():
 
 def filtermenu(aufgaben):
     """Steuert die Auswahl und Ausführung der Filterfunktionen."""
-
-    aufgaben_mit_score = []
-
-    for aufgabe in aufgaben:
-        kopie = aufgabe.copy()
-        kopie.update(berechne(kopie))
-        aufgaben_mit_score.append(kopie)
+    aktualisiere_werte(aufgaben)
 
     zeige_filtermenu()
     filterauswahl = frage_menuauswahl()
 
     if filterauswahl == "1":
-        zeige_aufgaben(aufgaben_mit_score)
+        if len(aufgaben) == 0:
+            print("Keine Aufgaben gefunden.")
+        zeige_aufgaben(sortiere_nach_score(aufgaben))
 
     elif filterauswahl == "2":
-        ergebnis = filter_nach_quadrant(aufgaben_mit_score)
-        if ergebnis is not None:
-            zeige_aufgaben(ergebnis)
+        zeige_aufgaben(filter_nach_quadrant(aufgaben))
 
     elif filterauswahl == "3":
-        ergebnis = filter_nach_deadline(aufgaben_mit_score)
-        zeige_aufgaben(ergebnis)
+        zeige_aufgaben(filter_nach_deadline(aufgaben))
 
     elif filterauswahl == "4":
-        ergebnis = filter_nach_stichwort(aufgaben_mit_score)
-        zeige_aufgaben(ergebnis)
+        zeige_aufgaben(filter_nach_stichwort(aufgaben))
 
     elif filterauswahl == "0":
         return
@@ -79,36 +73,54 @@ def filtermenu(aufgaben):
     else:
         print("Ungültige Auswahl.")
 
+def erfassung(aufgaben):
+    """Erfasst Aufgaben, bis der Benutzer die Erfassung beendet."""
+    while True:
+        aufgabe = erfasse_aufgabe()
+
+        if aufgabe is None:
+            return
+
+        aufgaben.append(aufgabe)
+        speichere_und_melde(aufgaben)
+
+        while True:
+            print("\n1 = weitere Aufgabe erfassen, 2 = bestehende Aufgabe verwalten, "
+                  "3 = Erfassung beenden")
+            auswahl = frage_menuauswahl()
+
+            if auswahl == "1":
+                break
+            elif auswahl == "2":
+                verwalte_aufgaben(aufgaben)
+            elif auswahl == "3":
+                return
+            else:
+                print("Ungültige Auswahl. Bitte 1, 2 oder 3 eingeben.")
+
 def main():
     aufgaben = lade_aufgaben()
+    frage_import(aufgaben)
 
     while True:
         zeige_hauptmenu()
         auswahl = frage_menuauswahl()
 
         if auswahl == "1":
-            aufgabe = erfasse_aufgabe()
-
-            if aufgabe is not None:
-                aufgaben.append(aufgabe)
-
-                try:
-                    speichere_aufgaben(aufgaben)
-                    print("Aufgabe erfolgreich gespeichert.")
-                except OSError:
-                    aufgaben.remove(aufgabe)
-                    print("Aufgabe konnte nicht gespeichert werden.")
+            erfassung(aufgaben)
 
         elif auswahl == "2":
-            print("Aufgabenverwaltung noch nicht integriert.")
+            verwalte_aufgaben(aufgaben)
 
         elif auswahl == "3":
             filtermenu(aufgaben)
 
         elif auswahl == "4":
-            print("Kalenderexport noch nicht integriert.")
+            exportiere_auswahl(aufgaben)
 
         elif auswahl == "0":
+            if frage_ja_nein("Aufgaben als Kalenderdatei (.ics) exportieren? (j/n)"):
+                exportiere_auswahl(aufgaben)
             break
 
         else:
@@ -118,4 +130,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):      # Ctrl+C oder Ctrl+D
+        print("\nProgramm beendet.")
