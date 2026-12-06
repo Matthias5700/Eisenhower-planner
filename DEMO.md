@@ -1,6 +1,6 @@
-# Demodaten für den Eisenhowerplanner
+# Demodaten für den Eisenhower Planner
 
-Die Datei `demodaten.json` enthält 40 fiktive Aufgaben aus Studium, Arbeit, Familie, Freizeit, Sport, Gesundheit und Erholung. Sie veranschaulicht, wie die Anwendung hilft, bei vielen gleichzeitigen Verpflichtungen den Überblick zu behalten und bewusst Prioritäten zu setzen.
+Die Datei `demodaten.json` enthält 40 fiktive Aufgaben aus Studium, Arbeit, Familie mit Kindern, Haushalt, Finanzen, Vereinsarbeit, Freizeit, Sport, Gesundheit und Erholung. Sie veranschaulicht, wie die Anwendung hilft, bei vielen gleichzeitigen Verpflichtungen den Überblick zu behalten und bewusst Prioritäten zu setzen.
 
 ## Vorbereitung
 

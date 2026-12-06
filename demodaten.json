@@ -163,8 +163,8 @@
   },
   {
     "uid": "3ed54b6f-24a4-5d0a-aa23-0b78a7821742",
-    "titel": "Gruppenchat beantworten lassen",
-    "kurzbeschreibung": "Studium: Eine organisatorische Rückfrage ans Team weitergeben.",
+    "titel": "Vereinsmaterial abholen lassen",
+    "kurzbeschreibung": "Verein: Ein anderes Vereinsmitglied um die kurzfristige Abholung bitten.",
     "wichtigkeit": 1,
     "dringlichkeit": "j",
     "deadline": "09.12.2026 08:00",
@@ -181,8 +181,8 @@
   },
   {
     "uid": "9f92db06-5f85-5f3c-9983-d3234906450b",
-    "titel": "Familientermin bestätigen",
-    "kurzbeschreibung": "Familie: Rückmeldung für einen wichtigen Termin geben.",
+    "titel": "Kinderarzttermin wahrnehmen",
+    "kurzbeschreibung": "Familie: Das Kind zum vereinbarten Arzttermin begleiten.",
     "wichtigkeit": 3,
     "dringlichkeit": "j",
     "deadline": "08.12.2026 12:00",
@@ -190,8 +190,8 @@
   },
   {
     "uid": "ec6ff2cc-1603-505b-9d38-d7e5e3c578dc",
-    "titel": "Projekt-Retrospektive vorbereiten",
-    "kurzbeschreibung": "Arbeit: Erkenntnisse und Verbesserungsvorschläge zusammentragen.",
+    "titel": "Vereinsanlass organisieren",
+    "kurzbeschreibung": "Verein: Termin, Helfende und Programm für den nächsten Anlass abstimmen.",
     "wichtigkeit": 3,
     "dringlichkeit": "n",
     "deadline": "18.12.2026 12:00",
@@ -199,8 +199,8 @@
   },
   {
     "uid": "3df59bde-e737-5473-b4ba-273c32601eff",
-    "titel": "Material für Sport abholen lassen",
-    "kurzbeschreibung": "Sport: Eine Trainingsperson um Unterstützung bitten.",
+    "titel": "Wäsche zusammenlegen lassen",
+    "kurzbeschreibung": "Haushalt: Die Aufgabe innerhalb der Familie aufteilen, damit die Kleidung rechtzeitig bereitliegt.",
     "wichtigkeit": 2,
     "dringlichkeit": "j",
     "deadline": "10.12.2026 17:00",
@@ -226,11 +226,11 @@
   },
   {
     "uid": "5237c770-89d0-5a13-ae7c-f0755cc2e388",
-    "titel": "Zahnarzttermin vereinbaren",
-    "kurzbeschreibung": "Gesundheit: Einen Kontrolltermin für das nächste Jahr vereinbaren.",
+    "titel": "Steuererklärung vorbereiten",
+    "kurzbeschreibung": "Finanzen: Belege und Lohnausweise zusammentragen. Eigene Planungsfrist setzen.",
     "wichtigkeit": 4,
     "dringlichkeit": "n",
-    "deadline": "22.12.2026 16:00",
+    "deadline": "31.01.2027 18:00",
     "status": "offen"
   },
   {
@@ -262,11 +262,11 @@
   },
   {
     "uid": "44a887e6-f64a-5e25-96e4-64e12f666196",
-    "titel": "Monatsbudget erstellen",
-    "kurzbeschreibung": "Privat: Einnahmen und Ausgaben für Januar planen.",
+    "titel": "Einzahlung Säule 3a vorbereiten",
+    "kurzbeschreibung": "Finanzen: Verfügbaren Betrag prüfen und die Einzahlung rechtzeitig veranlassen.",
     "wichtigkeit": 3,
     "dringlichkeit": "n",
-    "deadline": "27.12.2026 18:00",
+    "deadline": "28.12.2026 18:00",
     "status": "offen"
   },
   {
@@ -307,8 +307,8 @@
   },
   {
     "uid": "f674c95b-df5e-51ac-a99b-6f3c5dd64909",
-    "titel": "Geschenk gemeinsam besorgen",
-    "kurzbeschreibung": "Familie: Eine andere Person übernimmt den Einkauf.",
+    "titel": "Weihnachtsgeschenke abholen lassen",
+    "kurzbeschreibung": "Familie: Eine andere Person übernimmt die Abholung bereits bestellter Geschenke.",
     "wichtigkeit": 2,
     "dringlichkeit": "j",
     "deadline": "08.12.2026 19:00",
