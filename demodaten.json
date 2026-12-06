@@ -1,0 +1,362 @@
+[
+  {
+    "uid": "2e63e50b-675e-57f1-aa07-b67df274b5be",
+    "titel": "Projektarbeit auf Moodle einreichen",
+    "kurzbeschreibung": "Studium: PDF mit Teamangaben und GitHub-Link einreichen.",
+    "wichtigkeit": 5,
+    "dringlichkeit": "j",
+    "deadline": "06.12.2026 23:55",
+    "status": "erledigt"
+  },
+  {
+    "uid": "04ce571f-c83a-594c-ab07-44b2a4a32c8f",
+    "titel": "Semesterprüfung vorbereiten",
+    "kurzbeschreibung": "Studium: Lernplan für Mathematik und Programmieren erstellen.",
+    "wichtigkeit": 5,
+    "dringlichkeit": "n",
+    "deadline": "20.12.2026 18:00",
+    "status": "offen"
+  },
+  {
+    "uid": "2eb6032e-f1d3-5ad9-b4a0-1a0c05fefac4",
+    "titel": "Paket abholen lassen",
+    "kurzbeschreibung": "Privat: Eine Mitbewohnerin oder einen Mitbewohner um die Abholung bitten.",
+    "wichtigkeit": 2,
+    "dringlichkeit": "j",
+    "deadline": "09.12.2026 18:00",
+    "status": "offen"
+  },
+  {
+    "uid": "4f4c308c-70f3-56b9-81d1-d09900c509ba",
+    "titel": "Alte Newsletter sortieren",
+    "kurzbeschreibung": "Privat: Nicht benötigte Newsletter aussortieren.",
+    "wichtigkeit": 1,
+    "dringlichkeit": "n",
+    "deadline": "28.12.2026 18:00",
+    "status": "offen"
+  },
+  {
+    "uid": "cc6044b4-d192-5cd1-90c0-9f84a55eb0c2",
+    "titel": "Präsentation Eisenhowerplanner üben",
+    "kurzbeschreibung": "Studium: Eigenen Programmteil erklären und auf Rückfragen vorbereiten.",
+    "wichtigkeit": 5,
+    "dringlichkeit": "j",
+    "deadline": "08.12.2026 17:00",
+    "status": "offen"
+  },
+  {
+    "uid": "cf5dcf48-8e82-5e63-9750-f930a9a320f1",
+    "titel": "Sporttraining planen",
+    "kurzbeschreibung": "Sport: Regelmässige Trainings und Erholung in den Kalender eintragen.",
+    "wichtigkeit": 4,
+    "dringlichkeit": "n",
+    "deadline": "15.12.2026 18:00",
+    "status": "offen"
+  },
+  {
+    "uid": "a368420f-4374-5810-9e32-4d09036f308f",
+    "titel": "Raumreservation weitergeben",
+    "kurzbeschreibung": "Arbeit: Eine zuständige Person um die Reservation bitten.",
+    "wichtigkeit": 2,
+    "dringlichkeit": "j",
+    "deadline": "08.12.2026 12:00",
+    "status": "offen"
+  },
+  {
+    "uid": "04edc99d-447f-595e-bda9-cc14685041c9",
+    "titel": "Handyhintergrund wechseln",
+    "kurzbeschreibung": "Freizeit: Ein neues Hintergrundbild aussuchen.",
+    "wichtigkeit": 1,
+    "dringlichkeit": "n",
+    "deadline": "20.12.2026 20:00",
+    "status": "offen"
+  },
+  {
+    "uid": "bb5e7fdb-0031-5cad-85e0-0ebb4d378fa2",
+    "titel": "Rechnung bezahlen",
+    "kurzbeschreibung": "Privat: Zahlung vor Ablauf der Frist auslösen.",
+    "wichtigkeit": 4,
+    "dringlichkeit": "n",
+    "deadline": "08.12.2026 18:00",
+    "status": "offen"
+  },
+  {
+    "uid": "3c221590-5756-5a82-b45a-039bb4215bb5",
+    "titel": "Familienwochenende organisieren",
+    "kurzbeschreibung": "Familie: Gemeinsame Zeit reservieren und Aktivitäten abstimmen.",
+    "wichtigkeit": 4,
+    "dringlichkeit": "n",
+    "deadline": "19.12.2026 11:00",
+    "status": "offen"
+  },
+  {
+    "uid": "4f9b0b98-95d6-5d3f-afb2-d02da414e2fd",
+    "titel": "Standardanfrage weiterleiten",
+    "kurzbeschreibung": "Arbeit: Die Anfrage an den zuständigen Support übergeben.",
+    "wichtigkeit": 2,
+    "dringlichkeit": "j",
+    "deadline": "09.12.2026 10:00",
+    "status": "offen"
+  },
+  {
+    "uid": "a96b6c23-fd63-5c4b-a6f6-79810b638815",
+    "titel": "Alte Social-Media-Beiträge ansehen",
+    "kurzbeschreibung": "Freizeit: Ohne konkreten Nutzen durch alte Beiträge scrollen.",
+    "wichtigkeit": 1,
+    "dringlichkeit": "n",
+    "deadline": "22.12.2026 20:00",
+    "status": "offen"
+  },
+  {
+    "uid": "73808a7f-0eca-5159-abeb-d88a3d6537ba",
+    "titel": "Arbeit: Störung analysieren",
+    "kurzbeschreibung": "Arbeit: Fehler prüfen und die zuständige Person informieren.",
+    "wichtigkeit": 5,
+    "dringlichkeit": "j",
+    "deadline": "09.12.2026 09:00",
+    "status": "offen"
+  },
+  {
+    "uid": "fde01d62-c25a-5f36-a1e7-00c9131a5097",
+    "titel": "Me-Time einplanen",
+    "kurzbeschreibung": "Erholung: Einen freien Abend ohne Verpflichtungen reservieren.",
+    "wichtigkeit": 4,
+    "dringlichkeit": "n",
+    "deadline": "14.12.2026 20:00",
+    "status": "offen"
+  },
+  {
+    "uid": "c33002f9-f04b-5714-bb87-f11102412523",
+    "titel": "Einkaufsliste teilen",
+    "kurzbeschreibung": "Familie: Den kurzfristigen Einkauf gemeinsam aufteilen.",
+    "wichtigkeit": 2,
+    "dringlichkeit": "j",
+    "deadline": "08.12.2026 17:00",
+    "status": "offen"
+  },
+  {
+    "uid": "cacb1a76-5ed5-5a7b-9135-d50a10c118f8",
+    "titel": "Desktop-Symbole neu anordnen",
+    "kurzbeschreibung": "Privat: Symbole optisch umsortieren, ohne Arbeitsnutzen.",
+    "wichtigkeit": 2,
+    "dringlichkeit": "n",
+    "deadline": "17.12.2026 18:00",
+    "status": "offen"
+  },
+  {
+    "uid": "d50e8bf7-d601-51b5-a831-becf4ef90321",
+    "titel": "Statistik Abgabe fertigstellen",
+    "kurzbeschreibung": "Studium: Ergebnisse kontrollieren und die Aufgabe einreichen.",
+    "wichtigkeit": 4,
+    "dringlichkeit": "j",
+    "deadline": "09.12.2026 12:00",
+    "status": "offen"
+  },
+  {
+    "uid": "e34371e4-8eee-5cd3-b414-f817e5353c32",
+    "titel": "Digital Business zusammenfassen",
+    "kurzbeschreibung": "Studium: Lernnotizen für die Semesterprüfung überarbeiten.",
+    "wichtigkeit": 5,
+    "dringlichkeit": "n",
+    "deadline": "03.01.2027 17:00",
+    "status": "offen"
+  },
+  {
+    "uid": "3ed54b6f-24a4-5d0a-aa23-0b78a7821742",
+    "titel": "Vereinsmaterial abholen lassen",
+    "kurzbeschreibung": "Verein: Ein anderes Vereinsmitglied um die kurzfristige Abholung bitten.",
+    "wichtigkeit": 1,
+    "dringlichkeit": "j",
+    "deadline": "09.12.2026 08:00",
+    "status": "offen"
+  },
+  {
+    "uid": "50aa2bcc-8e85-506d-9018-2e059d968a5c",
+    "titel": "Unnötige Online-Angebote vergleichen",
+    "kurzbeschreibung": "Privat: Angebote für Dinge anschauen, die nicht benötigt werden.",
+    "wichtigkeit": 1,
+    "dringlichkeit": "n",
+    "deadline": "23.12.2026 19:00",
+    "status": "offen"
+  },
+  {
+    "uid": "9f92db06-5f85-5f3c-9983-d3234906450b",
+    "titel": "Kinderarzttermin wahrnehmen",
+    "kurzbeschreibung": "Familie: Das Kind zum vereinbarten Arzttermin begleiten.",
+    "wichtigkeit": 3,
+    "dringlichkeit": "j",
+    "deadline": "08.12.2026 12:00",
+    "status": "offen"
+  },
+  {
+    "uid": "ec6ff2cc-1603-505b-9d38-d7e5e3c578dc",
+    "titel": "Vereinsanlass organisieren",
+    "kurzbeschreibung": "Verein: Termin, Helfende und Programm für den nächsten Anlass abstimmen.",
+    "wichtigkeit": 3,
+    "dringlichkeit": "n",
+    "deadline": "18.12.2026 12:00",
+    "status": "offen"
+  },
+  {
+    "uid": "3df59bde-e737-5473-b4ba-273c32601eff",
+    "titel": "Wäsche zusammenlegen lassen",
+    "kurzbeschreibung": "Haushalt: Die Aufgabe innerhalb der Familie aufteilen, damit die Kleidung rechtzeitig bereitliegt.",
+    "wichtigkeit": 2,
+    "dringlichkeit": "j",
+    "deadline": "10.12.2026 17:00",
+    "status": "offen"
+  },
+  {
+    "uid": "111c1412-c4cb-5992-9311-610e76446957",
+    "titel": "Doppelte Fotokopien sortieren",
+    "kurzbeschreibung": "Privat: Kopien ohne zusätzlichen Nutzen aufräumen.",
+    "wichtigkeit": 2,
+    "dringlichkeit": "n",
+    "deadline": "24.12.2026 10:00",
+    "status": "offen"
+  },
+  {
+    "uid": "176b60dc-ae5b-5f21-8404-a7636f813083",
+    "titel": "Medikamente abholen",
+    "kurzbeschreibung": "Privat: Benötigte Medikamente rechtzeitig abholen.",
+    "wichtigkeit": 5,
+    "dringlichkeit": "j",
+    "deadline": "07.12.2026 19:00",
+    "status": "offen"
+  },
+  {
+    "uid": "5237c770-89d0-5a13-ae7c-f0755cc2e388",
+    "titel": "Steuererklärung vorbereiten",
+    "kurzbeschreibung": "Finanzen: Belege und Lohnausweise zusammentragen. Eigene Planungsfrist setzen.",
+    "wichtigkeit": 4,
+    "dringlichkeit": "n",
+    "deadline": "31.01.2027 18:00",
+    "status": "offen"
+  },
+  {
+    "uid": "64242b46-298a-58a6-ab2f-a5f397bb5ff9",
+    "titel": "Terminerinnerung weiterleiten",
+    "kurzbeschreibung": "Arbeit: Eine bereits bekannte Einladung an die betroffene Person senden.",
+    "wichtigkeit": 1,
+    "dringlichkeit": "j",
+    "deadline": "07.12.2026 15:00",
+    "status": "offen"
+  },
+  {
+    "uid": "5dc59aef-8c3f-5ea2-b8c3-ee3ed5b6dfbe",
+    "titel": "Alte Chats ohne Relevanz durchlesen",
+    "kurzbeschreibung": "Freizeit: Nicht mehr benötigte Chatverläufe anschauen.",
+    "wichtigkeit": 1,
+    "dringlichkeit": "n",
+    "deadline": "29.12.2026 19:00",
+    "status": "offen"
+  },
+  {
+    "uid": "f5cbc123-549c-5277-8a34-317f7b8b7adb",
+    "titel": "Kundenrückmeldung verfassen",
+    "kurzbeschreibung": "Arbeit: Eine überfällige Rückmeldung nachholen.",
+    "wichtigkeit": 4,
+    "dringlichkeit": "n",
+    "deadline": "05.12.2026 16:00",
+    "status": "offen"
+  },
+  {
+    "uid": "44a887e6-f64a-5e25-96e4-64e12f666196",
+    "titel": "Einzahlung Säule 3a vorbereiten",
+    "kurzbeschreibung": "Finanzen: Verfügbaren Betrag prüfen und die Einzahlung rechtzeitig veranlassen.",
+    "wichtigkeit": 3,
+    "dringlichkeit": "n",
+    "deadline": "28.12.2026 18:00",
+    "status": "offen"
+  },
+  {
+    "uid": "ece08459-a230-51d0-b15a-bffb4e79920e",
+    "titel": "Büromaterial nachbestellen lassen",
+    "kurzbeschreibung": "Arbeit: Bestellung der zuständigen Person übergeben.",
+    "wichtigkeit": 2,
+    "dringlichkeit": "j",
+    "deadline": "11.12.2026 13:00",
+    "status": "offen"
+  },
+  {
+    "uid": "dcf36305-7e56-5197-a648-29977ed5a9bf",
+    "titel": "Unwichtige App-Einstellungen ändern",
+    "kurzbeschreibung": "Privat: Optische Einstellungen ohne konkreten Mehrwert ändern.",
+    "wichtigkeit": 1,
+    "dringlichkeit": "n",
+    "deadline": "19.12.2026 14:00",
+    "status": "offen"
+  },
+  {
+    "uid": "71ec4fdf-4292-5f0d-98a5-7a3d779d4047",
+    "titel": "Teammeeting vorbereiten",
+    "kurzbeschreibung": "Arbeit: Unterlagen für den heutigen Entscheid zusammenstellen.",
+    "wichtigkeit": 3,
+    "dringlichkeit": "j",
+    "deadline": "08.12.2026 16:00",
+    "status": "erledigt"
+  },
+  {
+    "uid": "3842f07d-fb75-5fb3-9c78-9250a4d28e53",
+    "titel": "GitHub-Grundlagen wiederholen",
+    "kurzbeschreibung": "Studium: Branches, Commits und Pull Requests üben.",
+    "wichtigkeit": 3,
+    "dringlichkeit": "n",
+    "deadline": "16.12.2026 19:00",
+    "status": "erledigt"
+  },
+  {
+    "uid": "f674c95b-df5e-51ac-a99b-6f3c5dd64909",
+    "titel": "Weihnachtsgeschenke abholen lassen",
+    "kurzbeschreibung": "Familie: Eine andere Person übernimmt die Abholung bereits bestellter Geschenke.",
+    "wichtigkeit": 2,
+    "dringlichkeit": "j",
+    "deadline": "08.12.2026 19:00",
+    "status": "erledigt"
+  },
+  {
+    "uid": "2b79ab17-1548-5e90-82b0-ac524071fe41",
+    "titel": "Nicht benötigte Lesezeichen prüfen",
+    "kurzbeschreibung": "Freizeit: Irrelevante Links aussortieren.",
+    "wichtigkeit": 2,
+    "dringlichkeit": "n",
+    "deadline": "30.12.2026 15:00",
+    "status": "erledigt"
+  },
+  {
+    "uid": "d5259a95-af4a-5f31-b1a9-0c1c3fb6fe84",
+    "titel": "Defekten Laptop sichern",
+    "kurzbeschreibung": "Studium: Wichtige Dateien sichern, bevor das Gerät repariert wird.",
+    "wichtigkeit": 4,
+    "dringlichkeit": "j",
+    "deadline": "10.12.2026 15:00",
+    "status": "offen"
+  },
+  {
+    "uid": "4daddd14-f47c-5a49-9f98-ff6a9eba0ba8",
+    "titel": "Ferien mit Familie planen",
+    "kurzbeschreibung": "Familie: Termine und gemeinsame Wünsche abstimmen.",
+    "wichtigkeit": 4,
+    "dringlichkeit": "n",
+    "deadline": "10.01.2027 15:00",
+    "status": "erledigt"
+  },
+  {
+    "uid": "e7309ac8-df95-549f-b6c8-274ed18fb9f6",
+    "titel": "Abholzeit organisieren lassen",
+    "kurzbeschreibung": "Freizeit: Eine andere Person stimmt die Abholzeit ab.",
+    "wichtigkeit": 1,
+    "dringlichkeit": "j",
+    "deadline": "06.12.2026 12:00",
+    "status": "erledigt"
+  },
+  {
+    "uid": "2423b21c-20d3-5278-a224-24c155fca361",
+    "titel": "Weitere Produktwerbung ansehen",
+    "kurzbeschreibung": "Privat: Werbung ohne Kaufabsicht betrachten.",
+    "wichtigkeit": 1,
+    "dringlichkeit": "n",
+    "deadline": "02.01.2027 15:00",
+    "status": "erledigt"
+  }
+]
